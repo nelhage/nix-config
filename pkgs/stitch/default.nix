@@ -6,16 +6,16 @@
 }:
 rustPlatform.buildRustPackage {
   pname = "stitch";
-  version = "0.1.0-unstable-2026-11-14";
+  version = "0.3.0-unstable-2026-12-01";
 
   src = fetchFromGitHub {
     owner = "nelhage";
     repo = "stitch";
-    rev = "ac8c552661b484a3c6993baa6d3f0659cc916e4d";
-    hash = "sha256-naHg9KNUb3KLnvgYzuzCovfDciCNZpLBgx0jowcVcy4=";
+    rev = "55375f4f10292270436f10147c08d7a400fd1126";
+    hash = "sha256-kQMhGsTWsy98mUZ3AoIUJfkFwo4yHv9+5t40GO75KMA=";
   };
 
-  cargoHash = "sha256-KvMbWMHBwFs+YDIxSa3nGCNmWbvb3Yy2JfhDkQhhIyc=";
+  cargoHash = "sha256-T22CUxxUVyfFd1njM+ZfoAdoajz+cZMNpa4OhOlwAFk=";
 
   meta = {
     description = "Reliable ssh connections";
