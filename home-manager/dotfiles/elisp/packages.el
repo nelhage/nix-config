@@ -118,7 +118,8 @@
 (elpaca (lean4-mode
          :type git
          :host github
-         :repo "leanprover-community/lean4-mode"))
+         :repo "leanprover-community/lean4-mode"
+         :files ("*")))
 
 (elpaca lsp-mode)
 
