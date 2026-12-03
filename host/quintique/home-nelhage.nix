@@ -11,10 +11,7 @@
     settings.folders = {
       "${config.home.homeDirectory}/Sync" = {
         id = "default";
-        devices = [
-          "hw4"
-          "mythique"
-        ];
+        devices = [ "hw4" ];
       };
 
       "${config.home.homeDirectory}/Calibre Library" = {
@@ -30,10 +27,6 @@
         ];
         id = constants.syncthingDevices.hw4;
         autoAcceptFolders = true;
-      };
-
-      mythique = {
-        id = constants.syncthingDevices.mythique;
       };
     };
   };

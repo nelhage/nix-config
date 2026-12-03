@@ -56,16 +56,6 @@
       };
     in
     {
-      darwinConfigurations."mythique" = nix-darwin.lib.darwinSystem {
-        inherit specialArgs;
-        modules = [
-          self.nixosModules.overlays
-          home-manager.darwinModules.default
-          darwinRevisionConfig
-          ./host/mythique/darwin.nix
-        ];
-      };
-
       darwinConfigurations."quintique" = nix-darwin.lib.darwinSystem {
         inherit specialArgs;
         modules = [
@@ -85,15 +75,6 @@
           home-manager.nixosModules.default
 
           ./host/hw4/nixos.nix
-        ];
-      };
-
-      homeConfigurations."nelhage@nomadique" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.x86_64-linux;
-        extraSpecialArgs = specialArgs;
-        modules = [
-          self.nixosModules.overlays
-          ./host/nomadique/home-nelhage.nix
         ];
       };
 

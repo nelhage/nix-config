@@ -1,6 +1,8 @@
 let
   constants = import ../constants.nix;
-  keys = constants.sshKeys;
+  # Post-quantum age recipients. age refuses to mix these with classical
+  # (ssh-ed25519, X25519) recipients in one file.
+  keys = constants.ageKeys;
   me = [
     keys."nelhage@quintique"
     keys."nelhage@hw4"
