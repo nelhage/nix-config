@@ -17,6 +17,14 @@
     agenix.inputs.nixpkgs.follows = "nixpkgs";
     agenix.inputs.home-manager.follows = "home-manager";
 
+    # agenix-encrypted secrets (*.age), kept in a private repository so the
+    # ciphertexts aren't public. Nix fetches inputs lazily, so only evaluating
+    # a machine's configuration needs access; everything else in this flake
+    # works without it. CI substitutes empty stand-ins with
+    # `--override-input secrets path:./ci/secrets-stub`.
+    secrets.url = "git+ssh://git@github.com/nelhage/nixos-secrets";
+    secrets.flake = false;
+
     nix-dash-docsets.url = "github:boinkor-net/nix-dash-docsets";
     nix-dash-docsets.inputs.nixpkgs.follows = "nixpkgs";
     nix-dash-docsets.inputs.home-manager.follows = "home-manager";

@@ -2,6 +2,7 @@
   pkgs,
   config,
   lib,
+  inputs,
   ...
 }:
 let
@@ -148,7 +149,7 @@ in
       };
 
     age.secrets."gcp-service.json" = {
-      file = ../secrets/gcp-service.json.age;
+      file = "${inputs.secrets}/gcp-service.json.age";
     };
   };
 }

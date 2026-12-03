@@ -190,7 +190,24 @@
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nix-dash-docsets": "nix-dash-docsets",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "secrets": "secrets"
+      }
+    },
+    "secrets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796328991,
+        "narHash": "sha256-vv3ulnS6bGY+l+naKwkpfT/t3POzOMD67rtwwEmIh1M=",
+        "ref": "refs/heads/main",
+        "rev": "c9d64a91b2bc73015c369b3e43cdf1d5080daf12",
+        "revCount": 22,
+        "type": "git",
+        "url": "ssh://git@github.com/nelhage/nixos-secrets"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/nelhage/nixos-secrets"
       }
     },
     "systems": {

@@ -21,9 +21,10 @@ jobs:
             experimental-features = nix-command flakes
 
       - name: nix flake check
-        # --impure so modules can see NIX_CONFIG_CI.
-        run: nix flake check --all-systems --no-build --impure
+        # --impure so modules can see NIX_CONFIG_CI. CI can't read the private
+        # secrets repo, so evaluate against empty stand-ins (ci/secrets-stub).
+        run: nix flake check --all-systems --no-build --impure --override-input secrets path:./ci/secrets-stub
 
       - name: Evaluate darwin configurations
         run: |
-          nix eval --raw '.#darwinConfigurations.quintique.config.system.build.toplevel.drvPath'
+          nix eval --raw '.#darwinConfigurations.quintique.config.system.build.toplevel.drvPath' --override-input secrets path:./ci/secrets-stub

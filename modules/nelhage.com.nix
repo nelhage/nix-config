@@ -3,6 +3,7 @@
   lib,
   pkgs,
   constants,
+  inputs,
   ...
 
 }:
@@ -89,7 +90,7 @@ in
 
     home-manager = {
       useGlobalPkgs = true;
-      extraSpecialArgs = { inherit constants; };
+      extraSpecialArgs = { inherit constants inputs; };
       users.nelhage =
         { ... }:
         {

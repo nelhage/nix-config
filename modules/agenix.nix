@@ -3,9 +3,10 @@
   imports = [ inputs.agenix.nixosModules.default ];
 
   # Secrets are encrypted to post-quantum age identities (`age-keygen -pq`), not
-  # to SSH keys: age can't encrypt to post-quantum SSH keys. The matching public
-  # keys are `ageKeys` in constants.nix. Nothing creates these identity files;
-  # they must be restored from backup when (re)installing a machine.
+  # to SSH keys: age can't encrypt to post-quantum SSH keys. The secrets and the
+  # matching public keys (keys.nix) live in the private `inputs.secrets` repo.
+  # Nothing creates these identity files; they must be restored from backup
+  # when (re)installing a machine.
   age.identityPaths = [ "/var/lib/agenix/identity.key" ];
 
   home-manager = {

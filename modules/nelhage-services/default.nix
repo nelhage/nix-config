@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }:
 let
@@ -63,16 +64,16 @@ in
   ];
 
   age.secrets."nelhage-services.yaml" = {
-    file = ../../secrets/nelhage-services.age;
+    file = "${inputs.secrets}/nelhage-services.age";
     owner = "nelhage";
   };
   # The same credentials home-manager gives nelhage's gcloud, but owned by root
   # so the backup timer can use them outside of a user session.
   age.secrets."crossme-backup-gcloud.json" = {
-    file = ../../secrets/hw4-gcloud.json.age;
+    file = "${inputs.secrets}/hw4-gcloud.json.age";
   };
   age.secrets."gcp-service.json" = {
-    file = ../../secrets/gcp-service.json.age;
+    file = "${inputs.secrets}/gcp-service.json.age";
     owner = "acme";
     group = "nginx";
     mode = "0440";

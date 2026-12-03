@@ -7,7 +7,7 @@ Priorities follow the threat model:
 
 - **P0, harvest-now-decrypt-later (HNDL).** Anything encrypted with classical
   key agreement that an attacker can record today. This repo is **public**, so
-  every `secrets/*.age` file (X25519, via SSH ed25519 recipients) is already
+  every `secrets/*.age` file (X25519, via SSH ed25519 recipients) was already
   harvestable, including every old version in git history.
 - **P1, key exchange on the wire.** Recorded traffic is HNDL-exposed. Mostly
   done already; what remains is removing classical fallbacks.
@@ -83,8 +83,27 @@ once, and **every** recipient needs a PQ identity before any file is re-keyed.
       4 user secrets (`/run/user/1000/agenix`) decrypted with the PQ
       identities. Their contents hash identically to before the switch, and
       no units failed.
-- [ ] Deploy quintique and confirm `~/Library/Caches/agenix/agenix/gcp-service.json`
+- [x] Deploy quintique and confirm `~/Library/Caches/agenix/agenix/gcp-service.json`
       decrypts and local Caddy still gets certificates.
+
+### Private secrets repo (option 3)
+
+- [x] Export the history of `secrets/` (21 commits) to the private
+      `nelhage/nixos-secrets` repo (checkout: `~/code/nixos-secrets` on hw4).
+      Move the recipients from `constants.nix` `ageKeys` to `keys.nix` there.
+- [x] Consume it as a non-flake input (`inputs.secrets`, `git+ssh`). Modules
+      reference `"${inputs.secrets}/<name>.age"`. home-manager now gets `inputs`
+      via `extraSpecialArgs`.
+- [x] CI evaluates against empty stand-ins:
+      `--override-input secrets path:./ci/secrets-stub`. Add an empty file there
+      when adding a secret.
+- [ ] Deploy hw4 and quintique from the new layout. The ciphertexts are
+      byte-identical, so the decrypted secrets won't change.
+- Note: `sudo nixos-rebuild` / `sudo darwin-rebuild` evaluate as root, and root
+  has no GitHub key. That works as long as the locked secrets source is already
+  in the Nix store, e.g. after `nix flake update secrets` or any `nix eval` /
+  `nix build` of a machine config as nelhage. On a fresh checkout, run one of
+  those as nelhage before the sudo rebuild.
 
 ### Secret inventory: rotate each
 

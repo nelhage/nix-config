@@ -1,7 +1,7 @@
-{ constants, ... }:
+{ constants, inputs, ... }:
 {
   home-manager = {
-    extraSpecialArgs = { inherit constants; };
+    extraSpecialArgs = { inherit constants inputs; };
     users.nelhage =
       { ... }:
       {

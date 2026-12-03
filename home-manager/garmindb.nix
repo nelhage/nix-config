@@ -2,6 +2,7 @@
   pkgs,
   config,
   lib,
+  inputs,
   ...
 }:
 let
@@ -140,7 +141,7 @@ in
       };
 
     age.secrets."garmin.password" = {
-      file = ../secrets/garmin.password.age;
+      file = "${inputs.secrets}/garmin.password.age";
     };
 
     home.file =

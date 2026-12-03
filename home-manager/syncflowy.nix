@@ -2,6 +2,7 @@
   pkgs,
   config,
   lib,
+  inputs,
   ...
 }:
 let
@@ -48,7 +49,7 @@ in
 
     # An EnvironmentFile containing `WORKFLOWY_API_KEY=...`
     age.secrets."workflowy.env" = {
-      file = ../secrets/workflowy.env.age;
+      file = "${inputs.secrets}/workflowy.env.age";
     };
 
     systemd.user.services."${unit}" = {

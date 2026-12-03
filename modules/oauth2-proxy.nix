@@ -14,7 +14,7 @@
 # All protected vhosts share one Google OAuth client and one redirect URI
 # (https://auth.nelhage.com/oauth2/callback); the session cookie is scoped to
 # `.nelhage.com` so a single login covers every subdomain.
-{ config, ... }:
+{ config, inputs, ... }:
 {
   services.oauth2-proxy = {
     enable = true;
@@ -57,7 +57,7 @@
     nginx.domain = "auth.nelhage.com";
   };
 
-  age.secrets."oauth2-proxy.env".file = ../secrets/oauth2-proxy.env.age;
+  age.secrets."oauth2-proxy.env".file = "${inputs.secrets}/oauth2-proxy.env.age";
 
   # The central auth endpoint. The oauth2-proxy nginx module automatically adds
   # the `/oauth2/` location here; everything else just 404s.

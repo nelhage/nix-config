@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 {
   imports = [
     ../../home-manager/litestream.nix
@@ -16,13 +16,13 @@
   };
 
   age.secrets."gcloud.json" = {
-    file = ../../secrets/hw4-gcloud.json.age;
+    file = "${inputs.secrets}/hw4-gcloud.json.age";
   };
   nelhage.gcloud.enable = true;
   nelhage.gcloud.project = "livegrep";
 
   age.secrets."aws-credentials" = {
-    file = ../../secrets/hw4-aws-credentials.age;
+    file = "${inputs.secrets}/hw4-aws-credentials.age";
   };
   nelhage.aws.enable = true;
 
