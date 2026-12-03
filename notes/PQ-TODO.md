@@ -65,9 +65,10 @@ once, and **every** recipient needs a PQ identity before any file is re-keyed.
   - [x] hw4 system: `/var/lib/agenix/identity.key` (root 0400, dir 0700).
   - [x] nelhage@hw4: `~/.config/age/identity.key` (0600).
   - [x] nelhage@quintique: `~/.config/age/identity.key`.
-- [ ] Back up every identity offline. Losing all of them means re-issuing
-      every credential. Nothing regenerates the hw4 host identity on a
-      reinstall, so document the restore step for disko reinstalls.
+- [x] Back up every identity offline (done 2026-12-03).
+- [ ] Document the restore step for disko reinstalls of hw4: nothing
+      regenerates `/var/lib/agenix/identity.key`, and the system's secrets
+      won't decrypt until it's restored.
 - [x] Add an `ageKeys` attrset to `constants.nix` with the `age1pq1…`
       recipients, and update the `constants.nix` header comment.
 - [x] Flag-day cutover (2026-12-03), with no SSH-key fallback:
@@ -78,10 +79,12 @@ once, and **every** recipient needs a PQ identity before any file is re-keyed.
   - [x] `agenix -r`. All 7 files now have exactly 3 `mlkem768x25519` stanzas.
         Plaintext hashes are unchanged, both hw4 PQ identities decrypt
         everything, and the old ssh-ed25519 key is rejected.
-- [ ] Deploy hw4 and quintique, then confirm every secret decrypts there:
-      hw4 `/run/agenix/*` and `/run/user/1000/agenix/*`, and quintique
-      `~/Library/Caches/agenix/agenix/*`. Until a machine is deployed, its
-      next activation is the first time it needs the new identity.
+- [x] Deploy hw4 (2026-12-03). All 4 system secrets (`/run/agenix`) and all
+      4 user secrets (`/run/user/1000/agenix`) decrypted with the PQ
+      identities. Their contents hash identically to before the switch, and
+      no units failed.
+- [ ] Deploy quintique and confirm `~/Library/Caches/agenix/agenix/gcp-service.json`
+      decrypts and local Caddy still gets certificates.
 
 ### Secret inventory: rotate each
 
