@@ -61,19 +61,20 @@ once, and **every** recipient needs a PQ identity before any file is re-keyed.
 
 ### Migration steps (assuming option 1)
 
-- [ ] Generate PQ identities with `age-keygen -pq`:
-  - [ ] hw4 system: e.g. `/var/lib/agenix/identity.key` (root 0400). Set
-        `age.identityPaths` in `modules/agenix.nix` (NixOS side). Document the
-        restore step for reinstalls.
-  - [ ] nelhage@hw4: e.g. `~/.config/age/identity.key`. Set
-        `age.identityPaths` in the home-manager `sharedModules` block in
-        `modules/agenix.nix`.
-  - [ ] nelhage@quintique: same path.
-  - [ ] Back up every identity offline. Losing all of them means re-issuing
-        every credential.
-- [ ] Add an `ageKeys` attrset to `constants.nix` with the `age1pq1…` recipients.
-      Point `secrets/secrets.nix` at it instead of `sshKeys`. Update the
-      `constants.nix` header comment.
+- [x] Generate PQ identities with `age-keygen -pq` (done 2026-12-03, age 1.3.2):
+  - [x] hw4 system: `/var/lib/agenix/identity.key` (root 0400, dir 0700).
+  - [x] nelhage@hw4: `~/.config/age/identity.key` (0600).
+  - [x] nelhage@quintique: `~/.config/age/identity.key`.
+- [ ] Back up every identity offline. Losing all of them means re-issuing
+      every credential. Nothing regenerates the hw4 host identity on a
+      reinstall, so document the restore step for disko reinstalls.
+- [ ] Set `age.identityPaths` in `modules/agenix.nix`: the NixOS side to
+      `/var/lib/agenix/identity.key`, and the home-manager `sharedModules` block
+      to `~/.config/age/identity.key`. Keep the SSH-key paths in the list too
+      until the re-key is deployed.
+- [x] Add an `ageKeys` attrset to `constants.nix` with the `age1pq1…`
+      recipients, and update the `constants.nix` header comment.
+- [ ] Point `secrets/secrets.nix` at `ageKeys` instead of `sshKeys`.
 - [ ] `agenix -r` with the new recipients (`-i` pointing at a PQ identity).
       Deploy hw4 and quintique, and confirm every secret decrypts.
 - [ ] Remove the ssh-key-based `identityPaths` defaults once everything
