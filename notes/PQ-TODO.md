@@ -68,17 +68,20 @@ once, and **every** recipient needs a PQ identity before any file is re-keyed.
 - [ ] Back up every identity offline. Losing all of them means re-issuing
       every credential. Nothing regenerates the hw4 host identity on a
       reinstall, so document the restore step for disko reinstalls.
-- [ ] Set `age.identityPaths` in `modules/agenix.nix`: the NixOS side to
-      `/var/lib/agenix/identity.key`, and the home-manager `sharedModules` block
-      to `~/.config/age/identity.key`. Keep the SSH-key paths in the list too
-      until the re-key is deployed.
 - [x] Add an `ageKeys` attrset to `constants.nix` with the `age1pq1…`
       recipients, and update the `constants.nix` header comment.
-- [ ] Point `secrets/secrets.nix` at `ageKeys` instead of `sshKeys`.
-- [ ] `agenix -r` with the new recipients (`-i` pointing at a PQ identity).
-      Deploy hw4 and quintique, and confirm every secret decrypts.
-- [ ] Remove the ssh-key-based `identityPaths` defaults once everything
-      decrypts with PQ identities.
+- [x] Flag-day cutover (2026-12-03), with no SSH-key fallback:
+  - [x] Set `age.identityPaths` in `modules/agenix.nix` to only the PQ
+        identities: `/var/lib/agenix/identity.key` (NixOS) and
+        `~/.config/age/identity.key` (home-manager).
+  - [x] Point `secrets/secrets.nix` at `ageKeys`.
+  - [x] `agenix -r`. All 7 files now have exactly 3 `mlkem768x25519` stanzas.
+        Plaintext hashes are unchanged, both hw4 PQ identities decrypt
+        everything, and the old ssh-ed25519 key is rejected.
+- [ ] Deploy hw4 and quintique, then confirm every secret decrypts there:
+      hw4 `/run/agenix/*` and `/run/user/1000/agenix/*`, and quintique
+      `~/Library/Caches/agenix/agenix/*`. Until a machine is deployed, its
+      next activation is the first time it needs the new identity.
 
 ### Secret inventory: rotate each
 
