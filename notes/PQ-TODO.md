@@ -69,23 +69,15 @@ once, and **every** recipient needs a PQ identity before any file is re-keyed.
         `age.identityPaths` in the home-manager `sharedModules` block in
         `modules/agenix.nix`.
   - [ ] nelhage@quintique: same path.
-  - [ ] nelhage@mythique: decide whether it should be a recipient (see the
-        latent bug below).
   - [ ] Back up every identity offline. Losing all of them means re-issuing
         every credential.
 - [ ] Add an `ageKeys` attrset to `constants.nix` with the `age1pq1…` recipients.
       Point `secrets/secrets.nix` at it instead of `sshKeys`. Update the
       `constants.nix` header comment.
 - [ ] `agenix -r` with the new recipients (`-i` pointing at a PQ identity).
-      Deploy hw4, quintique and mythique, and confirm every secret decrypts.
+      Deploy hw4 and quintique, and confirm every secret decrypts.
 - [ ] Remove the ssh-key-based `identityPaths` defaults once everything
       decrypts with PQ identities.
-- [ ] **Latent bug found during the audit:** `host/mythique/home-nelhage.nix`
-      imports `home-manager/local-caddy.nix`, which needs
-      `gcp-service.json.age`. But `nelhage@mythique` (`sUw+dw`) isn't a
-      recipient of any secret. The current recipients are `hw4` (`08XOZQ`),
-      `nelhage@quintique` (`xHtx/w`) and `nelhage@hw4` (`cHDFhA`). Either add
-      mythique or stop enabling local-caddy there.
 
 ### Secret inventory: rotate each
 
@@ -116,7 +108,7 @@ recipient. After that, revoke the old value.
       `services.openssh.settings.KexAlgorithms = [ "mlkem768x25519-sha256" "sntrup761x25519-sha512" ];`
       in `modules/nelhage.com.nix`. Today `curve25519-sha256` and
       `diffie-hellman-group-exchange-sha256` are still accepted.
-  - [ ] Check each client: quintique and mythique (which `ssh` is on PATH,
+  - [ ] Check each client: quintique (which `ssh` is on PATH,
         Apple's or nix's?), nomadique, the pixel-ten SSH client, and anything
         else that SSHes in (gitolite users, `ssh-ng://nelhage.com` in
         `bin/update-uv-hashes`, `bin/rsync-config`).
@@ -126,9 +118,6 @@ recipient. After that, revoke the old value.
       `home-manager/dotfiles/ssh/config`, starting with `Host hw4 …` and
       `github.com` (GitHub supports `mlkem768x25519-sha256`). OpenSSH ≥10.1
       warns on non-PQ KEX; look for those warnings first.
-- [ ] **mythique sshd** (`host/mythique/darwin.nix`) uses macOS's sshd. Check
-      the KEX it negotiates (`ssh -v mythique`) and add `KexAlgorithms` to its
-      `extraConfig` if supported.
 - [x] **nginx on hw4:** `recommendedTlsSettings` already sends
       `ssl_conf_command Groups "X25519MLKEM768:X25519:P-256:P-384"` (OpenSSL
       3.5). Keep the classical groups for old browsers.
@@ -138,7 +127,7 @@ recipient. After that, revoke the old value.
 - [ ] **Caddy on laptops** (`home-manager/local-caddy.nix`): Go ≥1.24 enables
       `X25519MLKEM768` by default. Verify with
       `openssl s_client -groups X25519MLKEM768` against one site.
-- [ ] **Syncthing** (hw4 ↔ quintique ↔ mythique). Syncthing traffic runs over
+- [ ] **Syncthing** (hw4 ↔ quintique). Syncthing traffic runs over
       its own TLS (over Tailscale for quintique→hw4). Verify which group it
       negotiates. Syncthing may pin `CurvePreferences`, which would disable
       Go's ML-KEM default; if so, track upstream.
@@ -157,14 +146,12 @@ recipient. After that, revoke the old value.
   - [ ] Later, remove the `rsa` and `ed25519` host keys from `hostKeys` once
         all clients accept `ssh-mldsa44-ed25519`.
 - [ ] **User SSH keys:** generate `ssh-keygen -t mldsa44-ed25519` keys for
-      mythique, quintique, nomadique, hw4 and pixel-ten. Add them to
+      quintique, nomadique, hw4 and pixel-ten. Add them to
       `constants.nix` `sshKeys` alongside the ed25519 keys. Then remove the
       ed25519 ones from:
   - `modules/nelhage.com.nix` (root + nelhage `authorizedKeys`)
-  - `host/mythique/darwin.nix` (`authorizedKeys`; needs macOS's sshd to
-    support the key type)
   - **gitolite** `adminPubkey` in `modules/nelhage.com.nix`, which is
-    `elemAt … 0` (currently nelhage@mythique). Also any per-user keys in the
+    `elemAt … 0` (now nelhage@pixel-ten; only read on first gitolite setup). Also any per-user keys in the
     gitolite-admin repo on hw4 (`/data/git`).
   - GitHub account SSH keys (check whether GitHub accepts the type yet).
   - Note: OpenSSH 10.4's experimental `…@openssh.com` keys are incompatible

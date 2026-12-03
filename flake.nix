@@ -56,16 +56,6 @@
       };
     in
     {
-      darwinConfigurations."mythique" = nix-darwin.lib.darwinSystem {
-        inherit specialArgs;
-        modules = [
-          self.nixosModules.overlays
-          home-manager.darwinModules.default
-          darwinRevisionConfig
-          ./host/mythique/darwin.nix
-        ];
-      };
-
       darwinConfigurations."quintique" = nix-darwin.lib.darwinSystem {
         inherit specialArgs;
         modules = [

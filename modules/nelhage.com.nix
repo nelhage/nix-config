@@ -61,7 +61,6 @@ in
     users.users =
       let
         pubkeys = [
-          constants.sshKeys."nelhage@mythique"
           constants.sshKeys."nelhage@pixel-ten"
           constants.sshKeys."nelhage@quintique"
           constants.sshKeys."nelhage@nomadique"
