@@ -27,7 +27,3 @@ jobs:
       - name: Evaluate darwin configurations
         run: |
           nix eval --raw '.#darwinConfigurations.quintique.config.system.build.toplevel.drvPath'
-
-      - name: Evaluate home-manager configurations
-        run: |
-          nix eval --raw '.#homeConfigurations."nelhage@nomadique".activationPackage.drvPath'

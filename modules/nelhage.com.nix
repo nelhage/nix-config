@@ -63,7 +63,6 @@ in
         pubkeys = [
           constants.sshKeys."nelhage@pixel-ten"
           constants.sshKeys."nelhage@quintique"
-          constants.sshKeys."nelhage@nomadique"
         ];
       in
       {

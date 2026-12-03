@@ -78,15 +78,6 @@
         ];
       };
 
-      homeConfigurations."nelhage@nomadique" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.x86_64-linux;
-        extraSpecialArgs = specialArgs;
-        modules = [
-          self.nixosModules.overlays
-          ./host/nomadique/home-nelhage.nix
-        ];
-      };
-
       nixosModules.overlays = {
         nixpkgs.overlays = [
           agenix.overlays.default

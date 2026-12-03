@@ -109,7 +109,7 @@ recipient. After that, revoke the old value.
       in `modules/nelhage.com.nix`. Today `curve25519-sha256` and
       `diffie-hellman-group-exchange-sha256` are still accepted.
   - [ ] Check each client: quintique (which `ssh` is on PATH,
-        Apple's or nix's?), nomadique, the pixel-ten SSH client, and anything
+        Apple's or nix's?), the pixel-ten SSH client, and anything
         else that SSHes in (gitolite users, `ssh-ng://nelhage.com` in
         `bin/update-uv-hashes`, `bin/rsync-config`).
   - [ ] Also check mosh: its session key is bootstrapped over SSH, so it
@@ -146,7 +146,7 @@ recipient. After that, revoke the old value.
   - [ ] Later, remove the `rsa` and `ed25519` host keys from `hostKeys` once
         all clients accept `ssh-mldsa44-ed25519`.
 - [ ] **User SSH keys:** generate `ssh-keygen -t mldsa44-ed25519` keys for
-      quintique, nomadique, hw4 and pixel-ten. Add them to
+      quintique, hw4 and pixel-ten. Add them to
       `constants.nix` `sshKeys` alongside the ed25519 keys. Then remove the
       ed25519 ones from:
   - `modules/nelhage.com.nix` (root + nelhage `authorizedKeys`)

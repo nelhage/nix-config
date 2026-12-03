@@ -7,8 +7,6 @@
   sshKeys = {
     "nelhage@quintique" =
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFmPipxHnb2OmJVcROfX6HGkAwLD9SJqO5aJ5seRZtRT nelhage@quintique";
-    "nelhage@nomadique" =
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPykNiHYxVQ2nfR/erLMW+5bYvPCqzjG3KzoeDvWA/8E nelhage@nomadique";
     "nelhage@hw4" =
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICWq0k8tVchAd1CvETrnD0JjUBRDivwhfdxJTwn4BYQh nelhage@hw4";
     "nelhage@pixel-ten" =
