@@ -97,8 +97,9 @@ once, and **every** recipient needs a PQ identity before any file is re-keyed.
 - [x] CI evaluates against empty stand-ins:
       `--override-input secrets path:./ci/secrets-stub`. Add an empty file there
       when adding a secret.
-- [ ] Deploy hw4 and quintique from the new layout. The ciphertexts are
-      byte-identical, so the decrypted secrets won't change.
+- [x] Deploy hw4 and quintique from the new layout (2026-12-03). On hw4, all
+      8 secrets decrypted from the private repo's files with contents unchanged,
+      and no units failed.
 - Note: `sudo nixos-rebuild` / `sudo darwin-rebuild` evaluate as root, and root
   has no GitHub key. That works as long as the locked secrets source is already
   in the Nix store, e.g. after `nix flake update secrets` or any `nix eval` /
