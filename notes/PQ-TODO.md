@@ -155,7 +155,7 @@ recipient. After that, revoke the old value.
     - [ ] Generate a new `OAUTH2_PROXY_COOKIE_SECRET` (this logs everyone out,
           which is fine).
     - [ ] Re-encrypt, deploy, test lab.nelhage.com login.
-- [ ] **`workflowy.env.age`** (2026-11-06): Workflowy API token.
+- [x] **`workflowy.env.age`** (2026-11-06): Workflowy API token.
   - Used by: `home-manager/syncflowy.nix` (hw4).
   - Rotate: revoke and re-issue the token, re-encrypt, check the syncflowy
     unit.
