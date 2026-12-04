@@ -113,7 +113,7 @@ in git history, so the **plaintext credential must be changed at its source**.
 Rotate after the PQ re-key, so the new value never exists under a classical
 recipient. After that, revoke the old value.
 
-- [ ] **`hw4-gcloud.json.age`** (first added 2025-01-22): GCP credential for
+- [x] **`hw4-gcloud.json.age`** (first added 2025-01-22): GCP credential for
       project `livegrep`.
   - Used by: `host/hw4/home-nelhage.nix` (`gcloud.json`, user gcloud on hw4);
     `modules/nelhage-services/default.nix` (`crossme-backup-gcloud.json`,
@@ -122,7 +122,7 @@ recipient. After that, revoke the old value.
     key** in IAM.
   - Consider splitting the backup's GCS-write credential into its own narrowly
     scoped service account.
-- [ ] **`gcp-service.json.age`** (2024-11-03): GCP service-account JSON (Cloud
+- [x] **`gcp-service.json.age`** (2024-11-03): GCP service-account JSON (Cloud
       DNS).
   - Used by: `modules/nelhage-services/default.nix` (ACME DNS-01 via lego,
     owner `acme`; also referenced by literal path
@@ -131,30 +131,30 @@ recipient. After that, revoke the old value.
   - Rotate: create a new SA key, re-encrypt, deploy hw4 and laptops, run an
     ACME renewal and a Caddy cert issuance to verify, **delete the old SA
     key**.
-- [ ] **`hw4-aws-credentials.age`** (2025-05-31): AWS access key.
+- [x] **`hw4-aws-credentials.age`** (2025-05-31): AWS access key.
   - Used by: `host/hw4/home-nelhage.nix` → `home-manager/aws.nix`.
   - Rotate: create a new access key, re-encrypt, deploy, deactivate and then
     delete the old key.
-- [ ] **`nelhage-services.age`** (2024-11-03): YAML with credentials for the
+- [x] **`nelhage-services.age`** (2024-11-03): YAML with credentials for the
       compose services (livegrep / taktician / crossme).
   - Used by: `modules/nelhage-services/default.nix` → `config-package.nix`
     (`docker-compose.credentials.yaml` for the docker-compose stack).
   - Rotate: decrypt and list every credential inside, rotate each at its
     provider, re-encrypt, `docker compose up -d`.
-- [ ] **`garmin.password.age`** (2025-01-27): Garmin Connect password.
+- [x] **`garmin.password.age`** (2025-01-27): Garmin Connect password.
   - Used by: `home-manager/garmindb.nix` (via `home-manager/nelhage.com.nix`,
     so hw4).
   - Rotate: change the password at Garmin, re-encrypt, verify that garmindb
     sync works.
-- [ ] **`oauth2-proxy.env.age`** (2026-06-04): Google OAuth client secret +
+- [x] **`oauth2-proxy.env.age`** (2026-06-04): Google OAuth client secret +
       cookie secret.
   - Used by: `modules/oauth2-proxy.nix` (`keyFile`).
   - Rotate:
-    - [ ] Add a new client secret in the Google Cloud console and disable the
-          old one.
-    - [ ] Generate a new `OAUTH2_PROXY_COOKIE_SECRET` (this logs everyone out,
+    - [x] Add a new client secret in the Google Cloud console
+    - [x] Generate a new `OAUTH2_PROXY_COOKIE_SECRET` (this logs everyone out,
           which is fine).
-    - [ ] Re-encrypt, deploy, test lab.nelhage.com login.
+    - [x] Deploy, test lab.nelhage.com login.
+    - [x] Disable the old secret
 - [x] **`workflowy.env.age`** (2026-11-06): Workflowy API token.
   - Used by: `home-manager/syncflowy.nix` (hw4).
   - Rotate: revoke and re-issue the token, re-encrypt, check the syncflowy
