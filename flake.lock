@@ -197,11 +197,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796415250,
-        "narHash": "sha256-khxRz6/RGOj0q8HA9eAI7DZFlAKOCk0hQr/VY0NfbCI=",
+        "lastModified": 1796416667,
+        "narHash": "sha256-lGZpZBnWWs6dIFH+kh0EiQBIwFaWFtsnKAnbALx0Ffo=",
         "ref": "refs/heads/main",
-        "rev": "d74a0e03e732839f76604e6e978d739bef0434c4",
-        "revCount": 23,
+        "rev": "944e048b4ae9d98203878a2d0d83f7277e26ff8f",
+        "revCount": 29,
         "type": "git",
         "url": "ssh://git@github.com/nelhage/nixos-secrets"
       },
