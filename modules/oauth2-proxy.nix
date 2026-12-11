@@ -59,6 +59,15 @@
 
   age.secrets."oauth2-proxy.env".file = "${inputs.secrets}/oauth2-proxy.env.age";
 
+  # oauth2-proxy reads keyFile (an EnvironmentFile) only at startup, and agenix
+  # doesn't restart consumers when a secret changes. Hash the ciphertext into
+  # the unit so `switch` restarts it on rotation (but not on unrelated bumps of
+  # the secrets pin). Without this, the 2026-12 rotation left the old client
+  # secret in memory, and logins 500'd once the old secret was disabled.
+  systemd.services.oauth2-proxy.restartTriggers = [
+    (builtins.hashFile "sha256" config.age.secrets."oauth2-proxy.env".file)
+  ];
+
   # The central auth endpoint. The oauth2-proxy nginx module automatically adds
   # the `/oauth2/` location here; everything else just 404s.
   services.nginx.virtualHosts."auth.nelhage.com" = {
