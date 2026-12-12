@@ -9,6 +9,11 @@ let
   config-package = (
     pkgs.callPackage ./config-package.nix {
       credentials = config.age.secrets."nelhage-services.yaml".path;
+      extraEnv = {
+        # Build the crossme-api image's user with the host's crossme uid, so
+        # the bind-mounted /data/crossme has the same owner on both sides.
+        CROSSME_UID = config.users.users.crossme.uid;
+      };
     }
   );
   indexes = [
@@ -61,6 +66,20 @@ in
 {
   environment.systemPackages = [
     config-package
+  ];
+
+  # The crossme-api container runs as this uid (via CROSSME_UID above). 10001
+  # is the uid the container image hardcoded before CROSSME_UID existed, so it
+  # already owns the existing database.
+  users.users.crossme = {
+    isSystemUser = true;
+    uid = 10001;
+    group = "crossme";
+  };
+  users.groups.crossme.gid = 10001;
+
+  systemd.tmpfiles.rules = [
+    "d /data/crossme 0755 crossme crossme"
   ];
 
   age.secrets."nelhage-services.yaml" = {

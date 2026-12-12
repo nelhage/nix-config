@@ -134,6 +134,9 @@ services:
   crossme-api:
     build:
       context: "https://github.com/nelhage/crossme.git#${CROSSME_V2_REVISION-main}"
+      args:
+        # Set from the host's `crossme` user in modules/nelhage-services/default.nix.
+        CROSSME_UID: "${CROSSME_UID:?}"
     expose:
       - 4000
     volumes:

@@ -1,12 +1,20 @@
 {
+  lib,
   stdenv,
+  writeText,
   writeTextFile,
   bash,
   docker,
   credentials ? "$HOME/nelhage.com/secrets/docker-compose.credentials.yaml",
+  # Compose variables that come from the NixOS configuration rather than the
+  # checked-in config/.env.
+  extraEnv ? { },
   ...
 }:
 let
+  extraEnvFile = writeText "nelhage-services-nix.env" (
+    lib.concatStrings (lib.mapAttrsToList (name: value: "${name}=${toString value}\n") extraEnv)
+  );
   binScript = ''
     #!${bash}/bin/bash
     # Go through the wrapped `docker` CLI (rather than the standalone
@@ -24,6 +32,7 @@ let
       -f ${config.outPath}/docker-compose.yaml \
       -f ${credentials} \
       --env-file ${config.outPath}/.env \
+      --env-file ${extraEnvFile} \
       "''${extra_args[@]}" \
       "$@"
   '';
