@@ -130,6 +130,15 @@ services:
       - 8080
     ports:
      - "127.0.0.1:9003:8080"
+    # nginx resolves `crossme-api` once, at startup: it exits if the API
+    # container doesn't exist yet, and keeps using a stale IP if the API is
+    # recreated underneath it. Start after the API, restart whenever compose
+    # updates the API, and retry if nginx exits anyway.
+    depends_on:
+      crossme-api:
+        condition: service_started
+        restart: true
+    restart: unless-stopped
 
   crossme-api:
     build:
